@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RishtaConnect — AI Matchmaking</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.25);
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes petaldrop {
+        0% {
+          opacity: 0;
+          transform: translateY(-30px) rotate(0deg);
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(60px) rotate(45deg);
+        }
+      }
+      @keyframes ripple {
+        0% {
+          transform: scale(0.8);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(2.2);
+          opacity: 0;
+        }
+      }
+      @keyframes slideup {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(220, 80, 120, 0.15);
+        }
+        50% {
+          box-shadow: 0 0 0 10px rgba(220, 80, 120, 0.08);
+        }
+      }
+      @keyframes floatUp {
+        0% {
+          opacity: 1;
+          transform: translateY(0) scale(1) rotate(-10deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-220px) scale(0.5) rotate(15deg);
+        }
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+      @keyframes sparkle-burst {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1.2);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1.5);
+        }
+      }
+      @keyframes cursor-pulse {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.15);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "DM Sans", "Segoe UI", sans-serif;
+        background: #fdf0f5;
+        min-height: 100vh;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* ── Custom heart cursor ── */
+      .heart-cursor {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        font-size: 20px;
+        transform: translate(-50%, -50%);
+        transition: transform 0.06s;
+        user-select: none;
+        animation: cursor-pulse 2s ease-in-out infinite;
+        filter: drop-shadow(0 0 4px rgba(233, 30, 120, 0.5));
+      }
+
+      /* ── Sparkle on click ── */
+      .sparkle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        animation: sparkle-burst 0.65s ease-out forwards;
+      }
+
+      /* ── Page wrapper ── */
+      .page {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 32px 20px 60px;
+      }
+
+      /* ── Hero ── */
+      .hero {
+        background: linear-gradient(
+          160deg,
+          #fce4ec 0%,
+          #fce4ec 40%,
+          #f8bbd9 70%,
+          #f48fb1 100%
+        );
+        border-radius: 24px;
+        padding: 2.8rem 2rem 2.2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 1.8rem;
+        animation: fadein 0.7s ease both;
+      }
+
+      .hero-bg-hearts {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .bg-heart {
+        position: absolute;
+        font-size: 15px;
+        opacity: 0.12;
+        animation: petaldrop 4s ease-in-out infinite;
+      }
+
+      .logo-ring {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        position: relative;
+        animation: glow 3s ease-in-out infinite;
+      }
+      .logo-ring::before {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+        border: 2px solid rgba(220, 80, 120, 0.28);
+        animation: ripple 2.5s ease-out infinite;
+      }
+      .logo-heart {
+        font-size: 36px;
+        animation: heartbeat 1.5s ease-in-out infinite;
+        line-height: 1;
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #8b1a40;
+        margin-bottom: 0.35rem;
+        letter-spacing: -0.3px;
+      }
+      .hero-urdu {
+        font-family: "Noto Nastaliq Urdu", serif;
+        font-size: 0.95rem;
+        color: #c4658a;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .hero p {
+        font-size: 14px;
+        color: #b05070;
+        margin-bottom: 1rem;
+      }
+
+      .hero-badges {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .hero-badge {
+        font-size: 11px;
+        color: #b84070;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.45);
+        padding: 4px 10px;
+        border-radius: 99px;
+      }
+
+      /* ── Step indicator ── */
+      .step-indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 1.6rem;
+      }
+      .step-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #f8bbd9;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      .step-dot.active {
+        background: #e91e78;
+        width: 26px;
+        border-radius: 5px;
+      }
+      .step-dot.done {
+        background: #c2185b;
+      }
+
+      /* ── Cards ── */
+      .card {
+        background: linear-gradient(135deg, #fff5f8 0%, #fff0f5 100%);
+        border: 0.5px solid #f8bbd9;
+        border-radius: 20px;
+        padding: 1.6rem 1.5rem;
+        margin-bottom: 1.3rem;
+        animation: slideup 0.6s ease both;
+        position: relative;
+        overflow: hidden;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: rgba(244, 143, 177, 0.09);
+      }
+
+      .card-title {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: #ad1457;
+        margin-bottom: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .card-title-icon {
+        font-size: 20px;
+      }
+
+      /* ── Fields ── */
+      .fields-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .field-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .field-wrap.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 11.5px;
+        color: #c2185b;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 9px 13px;
+        font-size: 13px;
+        border-radius: 11px;
+        border: 1px solid #f8bbd9;
+        background: rgba(255, 255, 255, 0.9);
+        color: #5d1a35;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        font-family: inherit;
+        cursor: none;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #e91e78;
+        box-shadow: 0 0 0 3px rgba(233, 30, 120, 0.12);
+        background: #fff;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #e8a0bc;
+      }
+
+      /* ── Buttons ── */
+      .btn-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 1.1rem;
+      }
+
+      .btn-primary {
+        flex: 1;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #e91e78 0%, #c2185b 100%);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        transition:
+          transform 0.15s,
+          box-shadow 0.2s;
+        font-family: inherit;
+        box-shadow: 0 4px 18px rgba(233, 30, 120, 0.25);
+        animation: glow 3s 1s infinite;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 22px rgba(233, 30, 120, 0.35);
+      }
+      .btn-primary:active {
+        transform: scale(0.97);
+      }
+
+      .btn-secondary {
+        padding: 12px 18px;
+        border: 1px solid #f48fb1;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.75);
+        color: #c2185b;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: none;
+        transition:
+          background 0.15s,
+          transform 0.15s;
+        font-family: inherit;
+      }
+      .btn-secondary:hover {
+        background: #fce4ec;
+        transform: translateY(-1px);
+      }
+
+      /* ── Couple preview ── */
+      .couple-preview {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.2rem;
+        padding: 1.3rem 1rem;
+      }
+      .avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 500;
+        font-family: "Playfair Display", serif;
+      }
+      .avatar-m {
+        background: #e3f2fd;
+        color: #1565c0;
+        border: 2px solid #90caf9;
+      }
+      .avatar-f {
+        background: #fce4ec;
+        color: #ad1457;
+        border: 2px solid #f48fb1;
+      }
+      .conn-line {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+      }
+      .conn-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #f48fb1;
+      }
+      .conn-heart {
+        font-size: 24px;
+        animation: heartbeat 1.8s ease-in-out infinite;
+      }
+
+      /* ── Score card ── */
+      .score-card {
+        background: linear-gradient(
+          135deg,
+          #fce4ec 0%,
+          #f8bbd9 50%,
+          #f48fb1 100%
+        );
+        border-radius: 22px;
+        padding: 2.2rem 1.5rem;
+        text-align: center;
+        margin-bottom: 1.3rem;
+        position: relative;
+        overflow: hidden;
+        display: none;
+        animation: slideup 0.7s ease both;
+      }
+      .score-card.visible {
+        display: block;
+      }
+
+      .score-ring {
+        width: 118px;
+        height: 118px;
+        border-radius: 50%;
+        border: 5px solid rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.28);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        position: relative;
+      }
+      .score-ring::after {
+        content: "";
+        position: absolute;
+        inset: -9px;
+        border-radius: 50%;
+        border: 2px dashed rgba(255, 255, 255, 0.45);
+        animation: spin 14s linear infinite;
+      }
+      .score-num {
+        font-size: 38px;
+        font-weight: 500;
+        color: #8b0a3c;
+        line-height: 1;
+        font-family: "Playfair Display", serif;
+      }
+      .score-denom {
+        font-size: 13px;
+        color: #c2185b;
+      }
+      .score-label {
+        font-size: 18px;
+        font-weight: 500;
+        color: #7b0030;
+        margin-bottom: 0.4rem;
+        font-family: "Playfair Display", serif;
+      }
+      .score-sub {
+        font-size: 13px;
+        color: #b84070;
+      }
+
+      .breakdown-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 1.3rem;
+      }
+      .breakdown-item {
+        background: rgba(255, 255, 255, 0.58);
+        border-radius: 13px;
+        padding: 11px 13px;
+      }
+      .breakdown-label {
+        font-size: 11px;
+        color: #b04060;
+        font-weight: 500;
+        margin-bottom: 7px;
+      }
+      .breakdown-bar-bg {
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 99px;
+        height: 6px;
+        overflow: hidden;
+      }
+      .breakdown-bar {
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(to right, #e91e78, #f06292);
+        transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .breakdown-val {
+        font-size: 12px;
+        font-weight: 500;
+        color: #8b1a40;
+        margin-top: 5px;
+        text-align: right;
+      }
+
+      /* ── AI response ── */
+      .ai-response {
+        background: rgba(255, 255, 255, 0.72);
+        border-radius: 14px;
+        padding: 1.3rem;
+        margin-top: 1rem;
+        border: 1px solid rgba(244, 143, 177, 0.4);
+      }
+      .ai-response-text {
+        font-size: 13px;
+        color: #5d1a35;
+        line-height: 1.8;
+        white-space: pre-wrap;
+      }
+
+      /* ── Loading dots ── */
+      .loading-dots {
+        display: inline-flex;
+        gap: 4px;
+      }
+      .loading-dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #fff;
+        animation: bounce 1s infinite;
+      }
+      .loading-dots span:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .loading-dots span:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      /* ── Fly hearts on click ── */
+      .fly-heart {
+        position: fixed;
+        font-size: 20px;
+        animation: floatUp 3s ease-in forwards;
+        pointer-events: none;
+        z-index: 9997;
+      }
+
+      /* ── Footer ── */
+      .footer {
+        text-align: center;
+        margin-top: 2.5rem;
+        color: #c4658a;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
+
+      /* ── Divider ── */
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0.4rem 0 1.2rem;
+      }
+      .divider-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #f48fb1,
+          transparent
+        );
+      }
+      .divider-icon {
+        color: #e91e78;
+        font-size: 13px;
+        animation: heartbeat 2s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="heart-cursor" id="heartCursor">💗</div>
+
+    <div class="page">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-bg-hearts" id="bgHearts"></div>
+        <div class="logo-ring">
+          <span class="logo-heart">💗</span>
+        </div>
+        <span class="hero-urdu">رشتہ کنیکٹ</span>
+        <h1>RishtaConnect</h1>
+        <p>Where hearts find their perfect beginning</p>
+        <div class="hero-badges">
+          <span class="hero-badge">💍 Trusted Matchmaking</span>
+          <span class="hero-badge">🌸 Decide your partner</span>
+          <span class="hero-badge">🕊️ Check Compatibility</span>
+        </div>
+      </div>
+
+      <!-- Step dots -->
+      <div class="step-indicator">
+        <div
+          class="step-dot active"
+          id="sd1"
+          onclick="goStep(0)"
+          title="Groom"
+        ></div>
+        <div class="step-dot" id="sd2" onclick="goStep(1)" title="Bride"></div>
+        <div class="step-dot" id="sd3" onclick="goStep(2)" title="Result"></div>
+      </div>
+
+      <!-- Step 0: Groom -->
+      <div id="step0">
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-icon">👨</span> Groom's Profile
+          </div>
+          <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-icon">♥</span>
+            <div class="divider-line"></div>
+          </div>
+          <div class="fields-grid">
+            <div class="field-wrap">
+              <label>Full Name</label
+              ><input id="m_name" placeholder="e.g. Ahmed Khan" />
+            </div>
+            <div class="field-wrap">
+              <label>Age</label
+              ><input
+                id="m_age"
+                type="number"
+                placeholder="26"
+                min="18"
+                max="70"
+              />
+            </div>
+            <div class="field-wrap">
+              <label>City</label
+              ><input id="m_city" placeholder="e.g. Karachi" />
+            </div>
+            <div class="field-wrap">
+              <label>Caste / Background</label
+              ><input id="m_caste" placeholder="e.g. Syed" />
+            </div>
+            <div class="field-wrap">
+              <label>Education</label
+              ><input id="m_edu" placeholder="e.g. MS Computer Science" />
+            </div>
+            <div class="field-wrap">
+              <label>Profession</label
+              ><input id="m_prof" placeholder="e.g. Software Engineer" />
+            </div>
+            <div class="field-wrap">
+              <label>Monthly Salary (PKR)</label
+              ><input id="m_salary" type="number" placeholder="150000" />
+            </div>
+            <div class="field-wrap">
+              <label>Likes / Hobbies</label
+              ><input id="m_likes" placeholder="e.g. travel, reading" />
+            </div>
+            <div class="field-wrap full">
+              <label>Dislikes</label
+              ><input id="m_dislikes" placeholder="e.g. dishonesty, rudeness" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="nextStep()">
+              Continue to Bride's Profile &nbsp;🌸
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Bride -->
+      <div id="step1" style="display: none">
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-icon">👩</span> Bride's Profile
+          </div>
+          <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-icon">♥</span>
+            <div class="divider-line"></div>
+          </div>
+          <div class="fields-grid">
+            <div class="field-wrap">
+              <label>Full Name</label
+              ><input id="f_name" placeholder="e.g. Ayesha Malik" />
+            </div>
+            <div class="field-wrap">
+              <label>Age</label
+              ><input
+                id="f_age"
+                type="number"
+                placeholder="24"
+                min="18"
+                max="70"
+              />
+            </div>
+            <div class="field-wrap">
+              <label>City</label><input id="f_city" placeholder="e.g. Lahore" />
+            </div>
+            <div class="field-wrap">
+              <label>Caste / Background</label
+              ><input id="f_caste" placeholder="e.g. Malik" />
+            </div>
+            <div class="field-wrap">
+              <label>Education</label
+              ><input id="f_edu" placeholder="e.g. MBBS" />
+            </div>
+            <div class="field-wrap">
+              <label>Profession</label
+              ><input id="f_prof" placeholder="e.g. Doctor" />
+            </div>
+            <div class="field-wrap">
+              <label>Monthly Salary (PKR)</label
+              ><input id="f_salary" type="number" placeholder="120000" />
+            </div>
+            <div class="field-wrap">
+              <label>Likes / Hobbies</label
+              ><input id="f_likes" placeholder="e.g. cooking, art" />
+            </div>
+            <div class="field-wrap full">
+              <label>Dislikes</label
+              ><input id="f_dislikes" placeholder="e.g. arrogance, laziness" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="goStep(0)">← Back</button>
+            <button class="btn-primary" onclick="analyzeMatch()">
+              <span id="btn-label">Analyze Our Match 💝</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Results -->
+      <div id="step2" style="display: none">
+        <div class="couple-preview" id="coupleRow" style="display: none">
+          <div style="text-align: center">
+            <div class="avatar avatar-m" id="av_m">AK</div>
+            <div
+              style="font-size: 11px; color: #1565c0; margin-top: 5px"
+              id="av_mname"
+            >
+              Ahmed
+            </div>
+          </div>
+          <div class="conn-line">
+            <div class="conn-dot"></div>
+            <div class="conn-dot"></div>
+            <div class="conn-heart">💕</div>
+            <div class="conn-dot"></div>
+            <div class="conn-dot"></div>
+          </div>
+          <div style="text-align: center">
+            <div class="avatar avatar-f" id="av_f">AM</div>
+            <div
+              style="font-size: 11px; color: #ad1457; margin-top: 5px"
+              id="av_fname"
+            >
+              Ayesha
+            </div>
+          </div>
+        </div>
+
+        <div class="score-card" id="scoreCard">
+          <div class="score-ring">
+            <div class="score-num" id="scoreNum">—</div>
+            <div class="score-denom">/100</div>
+          </div>
+          <div class="score-label" id="scoreLabel">Calculating…</div>
+          <div class="score-sub">AI Compatibility Score</div>
+          <div class="breakdown-grid" id="breakdownGrid"></div>
+        </div>
+
+        <div class="card" id="aiCard" style="display: none">
+          <div class="card-title">
+            <span class="card-title-icon">🌺</span> Full AI Analysis
+          </div>
+          <div class="ai-response">
+            <div class="ai-response-text" id="aiText">Loading…</div>
+          </div>
+        </div>
+
+        <div
+          class="btn-row"
+          id="resetRow"
+          style="display: none; margin-top: 0.3rem"
+        >
+          <button
+            class="btn-secondary"
+            style="width: 100%"
+            onclick="resetAll()"
+          >
+            🌸 Start New Match
+          </button>
+        </div>
+      </div>
+
+      <div class="footer">RishtaConnect &nbsp;♥&nbsp;♥&nbsp; ©2026</div>
+    </div>
+    <!-- /page -->
+
+    <script>
+      /* ── Heart cursor ── */
+      const cursor = document.getElementById("heartCursor");
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+
+      /* ── Click: sparkles + fly heart ── */
+      const sparkleSet = ["♥", "♡", "✿", "✦", "❀", "♪", "✸", "🌸"];
+      const sparkleColors = [
+        "#ff4d79",
+        "#ff8fab",
+        "#e0436b",
+        "#ffb3c6",
+        "#c4005a",
+        "#ff6eb4",
+        "#f48fb1",
+      ];
+
+      document.addEventListener("click", (e) => {
+        // fly heart
+        const h = document.createElement("div");
+        h.className = "fly-heart";
+        h.textContent = ["💗", "💕", "💖", "🌸", "✨"][
+          Math.floor(Math.random() * 5)
+        ];
+        h.style.left = e.clientX - 10 + "px";
+        h.style.top = e.clientY - 10 + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 3100);
+
+        // sparkle burst
+        for (let i = 0; i < 8; i++) {
+          setTimeout(() => {
+            const s = document.createElement("div");
+            s.className = "sparkle";
+            const angle = (i / 8) * Math.PI * 2;
+            const dist = 28 + Math.random() * 38;
+            s.textContent =
+              sparkleSet[Math.floor(Math.random() * sparkleSet.length)];
+            s.style.cssText = `left:${e.clientX + Math.cos(angle) * dist}px;top:${e.clientY + Math.sin(angle) * dist}px;font-size:${11 + Math.random() * 11}px;color:${sparkleColors[Math.floor(Math.random() * sparkleColors.length)]}`;
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 700);
+          }, i * 25);
+        }
+
+        // cursor pop
+        cursor.style.transform = "translate(-50%,-50%) scale(1.7)";
+        setTimeout(() => {
+          cursor.style.transform = "";
+        }, 220);
+      });
+
+      /* ── Background floating hearts ── */
+      (function makeBgHearts() {
+        const c = document.getElementById("bgHearts");
+        const emojis = ["💗", "💕", "🌸", "💖", "✨", "🌹", "💞", "🫶"];
+        for (let i = 0; i < 16; i++) {
+          const s = document.createElement("span");
+          s.className = "bg-heart";
+          s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          s.style.left = Math.random() * 92 + "%";
+          s.style.top = Math.random() * 82 + "%";
+          s.style.animationDelay = Math.random() * 4 + "s";
+          s.style.animationDuration = 3 + Math.random() * 4 + "s";
+          c.appendChild(s);
+        }
+      })();
+
+      /* ── Step logic ── */
+      let currentStep = 0;
+
+      function goStep(n) {
+        document.getElementById("step0").style.display =
+          n === 0 ? "block" : "none";
+        document.getElementById("step1").style.display =
+          n === 1 ? "block" : "none";
+        document.getElementById("step2").style.display =
+          n === 2 ? "block" : "none";
+        currentStep = n;
+        ["sd1", "sd2", "sd3"].forEach((id, i) => {
+          const d = document.getElementById(id);
+          d.className =
+            "step-dot" + (i === n ? " active" : "") + (i < n ? " done" : "");
+        });
+      }
+
+      function nextStep() {
+        const n = document.getElementById("m_name").value.trim();
+        if (!n) {
+          document.getElementById("m_name").focus();
+          return;
+        }
+        goStep(1);
+        window.scrollTo(0, 0);
+      }
+
+      function initials(name) {
+        if (!name) return "??";
+        return name
+          .split(" ")
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase()
+          .slice(0, 2);
+      }
+
+      function extractScore(text) {
+        const m = text.match(/AI MATCH SCORE[:\s]+(\d+)/i);
+        return m ? parseInt(m[1]) : null;
+      }
+
+      function extractBreakdown(text) {
+        const cats = [
+          { key: "Location", label: "Location" },
+          { key: "Cultural", label: "Cultural" },
+          { key: "Educational", label: "Education" },
+          { key: "Financial", label: "Financial" },
+          { key: "Lifestyle", label: "Lifestyle" },
+        ];
+        return cats
+          .map((c) => {
+            const rx = new RegExp(c.key + "[^:]*:\\s*(\\d+)\\s*/\\s*20", "i");
+            const m = text.match(rx);
+            return { label: c.label, val: m ? parseInt(m[1]) : null, max: 20 };
+          })
+          .filter((x) => x.val !== null);
+      }
+
+      function verdictEmoji(score) {
+        if (score >= 80)
+          return { label: "💍 Highly Compatible", color: "#8b0030" };
+        if (score >= 60) return { label: "💕 Compatible", color: "#ad1457" };
+        if (score >= 40) return { label: "🌸 Neutral", color: "#c2185b" };
+        return { label: "💔 Not Recommended", color: "#b84070" };
+      }
+
+      async function analyzeMatch() {
+        const fn = document.getElementById("f_name").value.trim();
+        if (!fn) {
+          document.getElementById("f_name").focus();
+          return;
+        }
+
+        const m = {
+          name: document.getElementById("m_name").value || "Groom",
+          age: document.getElementById("m_age").value || 0,
+          city: document.getElementById("m_city").value || "",
+          caste: document.getElementById("m_caste").value || "",
+          edu: document.getElementById("m_edu").value || "",
+          prof: document.getElementById("m_prof").value || "",
+          salary: document.getElementById("m_salary").value || 0,
+          likes: document.getElementById("m_likes").value || "",
+          dislikes: document.getElementById("m_dislikes").value || "",
+        };
+        const f = {
+          name: document.getElementById("f_name").value || "Bride",
+          age: document.getElementById("f_age").value || 0,
+          city: document.getElementById("f_city").value || "",
+          caste: document.getElementById("f_caste").value || "",
+          edu: document.getElementById("f_edu").value || "",
+          prof: document.getElementById("f_prof").value || "",
+          salary: document.getElementById("f_salary").value || 0,
+          likes: document.getElementById("f_likes").value || "",
+          dislikes: document.getElementById("f_dislikes").value || "",
+        };
+
+        document.getElementById("btn-label").innerHTML =
+          `<span class="loading-dots"><span></span><span></span><span></span></span>`;
+
+        goStep(2);
+        window.scrollTo(0, 0);
+
+        const cr = document.getElementById("coupleRow");
+        cr.style.display = "flex";
+        document.getElementById("av_m").textContent = initials(m.name);
+        document.getElementById("av_f").textContent = initials(f.name);
+        document.getElementById("av_mname").textContent = m.name.split(" ")[0];
+        document.getElementById("av_fname").textContent = f.name.split(" ")[0];
+
+        document.getElementById("scoreCard").classList.add("visible");
+
+        try {
+          const res = await fetch("http://localhost:8080/api/match", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mName: m.name,
+              mAge: m.age,
+              mCity: m.city,
+              mCaste: m.caste,
+              mEdu: m.edu,
+              mProf: m.prof,
+              mSalary: m.salary,
+              mLikes: m.likes,
+              mDislikes: m.dislikes,
+              fName: f.name,
+              fAge: f.age,
+              fCity: f.city,
+              fCaste: f.caste,
+              fEdu: f.edu,
+              fProf: f.prof,
+              fSalary: f.salary,
+              fLikes: f.likes,
+              fDislikes: f.dislikes,
+            }),
+          });
+          if (!res.ok) throw new Error("Server returned " + res.status);
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+          const text = data.result || "";
+          const score = extractScore(text);
+          const breakdown = extractBreakdown(text);
+
+          document.getElementById("scoreNum").textContent =
+            score !== null ? score : "—";
+          if (score !== null) {
+            const v = verdictEmoji(score);
+            document.getElementById("scoreLabel").textContent = v.label;
+            document.getElementById("scoreLabel").style.color = v.color;
+          }
+
+          const bg = document.getElementById("breakdownGrid");
+          bg.innerHTML = "";
+          breakdown.forEach((item) => {
+            const pct = Math.round((item.val / item.max) * 100);
+            bg.innerHTML += `<div class="breakdown-item">
+          <div class="breakdown-label">${item.label}</div>
+          <div class="breakdown-bar-bg"><div class="breakdown-bar" style="width:0%" data-w="${pct}%"></div></div>
+          <div class="breakdown-val">${item.val}/${item.max}</div>
+        </div>`;
+          });
+          setTimeout(() => {
+            bg.querySelectorAll(".breakdown-bar").forEach((b) => {
+              b.style.width = b.dataset.w;
+            });
+          }, 200);
+
+          document.getElementById("aiCard").style.display = "block";
+          document.getElementById("aiText").textContent = text;
+          document.getElementById("resetRow").style.display = "flex";
+        } catch (e) {
+          document.getElementById("aiText").textContent =
+            "⚠ " +
+            (e.message ||
+              "Could not connect to server. Is server.exe running?");
+          document.getElementById("aiCard").style.display = "block";
+        }
+
+        document.getElementById("btn-label").innerHTML = "Analyze Our Match 💝";
+      }
+
+      function resetAll() {
+        [
+          "m_name",
+          "m_age",
+          "m_city",
+          "m_caste",
+          "m_edu",
+          "m_prof",
+          "m_salary",
+          "m_likes",
+          "m_dislikes",
+          "f_name",
+          "f_age",
+          "f_city",
+          "f_caste",
+          "f_edu",
+          "f_prof",
+          "f_salary",
+          "f_likes",
+          "f_dislikes",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        document.getElementById("scoreCard").classList.remove("visible");
+        document.getElementById("aiCard").style.display = "none";
+        document.getElementById("coupleRow").style.display = "none";
+        document.getElementById("breakdownGrid").innerHTML = "";
+        document.getElementById("resetRow").style.display = "none";
+        document.getElementById("scoreNum").textContent = "—";
+        document.getElementById("scoreLabel").textContent = "Calculating…";
+        goStep(0);
+      }
+    </script>
+  </body>
+</html>

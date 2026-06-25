@@ -29,7 +29,7 @@
 using namespace std;
 
 // ===================== CONFIG =====================
-const wstring GROQ_API_KEY = L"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";
+const wstring GROQ_API_KEY = L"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";
 const wstring GROQ_HOST    = L"api.groq.com";
 
 // ================= HELPERS =================
